@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORBITAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<section id="auth"><form id="authForm" class="glass">
+ <div class="ring logo"></div><h1>ORBITAL</h1><p class="muted">A messaging space shaped by interaction.</p>
+ <input id="aUser" placeholder="Username (a-z, 0-9, _)" autocomplete="username" hidden>
+ <input id="aEmail" type="email" placeholder="Email" required autocomplete="email">
+ <input id="aPass" type="password" placeholder="Password (min 8)" required minlength="8" autocomplete="current-password">
+ <button class="primary" id="aGo">Log in</button><p id="aErr" class="err"></p>
+ <button type="button" class="link" id="aSwap">New here? Create an account</button></form></section>
+<div id="app" hidden>
+ <nav id="dock" class="glass">
+  <button class="nav on" data-tip="Messages" data-v="list"><i data-lucide="message-circle"></i></button>
+  <button class="nav" data-tip="Contacts" data-v="find"><i data-lucide="users"></i></button>
+  <button class="nav" data-tip="Discover" data-v="find"><i data-lucide="compass"></i></button>
+  <button class="nav" data-tip="Settings" data-v="set"><i data-lucide="settings"></i></button>
+  <button class="nav" data-tip="Log out" id="logout"><i data-lucide="log-out"></i></button></nav>
+ <aside id="panel" class="glass"><div class="ph"><h2 id="pTitle">Messages</h2></div>
+  <input id="search" placeholder="Search conversations or find @username"><div id="list"></div></aside>
+ <main id="chat" class="glass"><div id="empty" class="muted">Select a conversation to start</div>
+  <div id="room" hidden>
+   <header><button id="back" class="ic"><i data-lucide="arrow-left"></i></button><div id="hAv" class="av"></div>
+    <div class="grow"><b id="hName"></b><div id="hSt" class="muted sm"></div></div>
+    <button id="openDrawer" class="ic" title="Options"><i data-lucide="more-vertical"></i></button></header>
+   <div id="msgs"></div>
+   <footer><div id="emojis"></div><button id="emojiBtn" class="ic" title="Reactions"><i data-lucide="smile"></i></button>
+    <button class="ic" title="Attachments (coming soon)" disabled><i data-lucide="paperclip"></i></button>
+    <input id="text" maxlength="2000" placeholder="Message" autocomplete="off">
+    <button id="send" class="ic send"><i data-lucide="send"></i></button></footer></div></main>
+ <aside id="drawer" class="glass"><div class="ph"><h2>Details</h2><button id="closeDrawer" class="ic"><i data-lucide="x"></i></button></div>
+  <div id="prof"></div><h3>Your message style</h3><div id="bgTabs"></div><div id="bgOpts"></div>
+  <div id="imgCtl" hidden><input type="file" id="bgFile" accept="image/png,image/jpeg,image/webp">
+   <label>Position <input type="range" id="bgPos" min="0" max="100" value="50"></label>
+   <label>Overlay <input type="range" id="bgDim" min="0" max="80" value="35"></label></div>
+  <div id="preview" class="bubble out">Preview of your bubble</div>
+  <h3>Shared media</h3><p class="muted sm">Nothing shared yet.</p></aside>
+</div><div id="fx" aria-hidden="true"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="supabase.js"></script><script src="script.js"></script></body></html>
