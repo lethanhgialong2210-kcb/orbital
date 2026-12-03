@@ -162,10 +162,18 @@ function sendReaction(emoji, x, y) {
   msgChan?.send({ type: 'broadcast', event: 'reaction', payload: { emoji, x: x / innerWidth, y: y / innerHeight } });
 }
 let live = 0;
-function playReaction(emoji, x, y) {
+function playReaction(emoji, x, y) {   // elliptical orbit: tilted+squashed wrapper, counter-scaled emoji
   if (!EMOJI.includes(emoji) || live > 30) return; live++;
-  const e = el('div', 'react', emoji), d = 1.8 + Math.random(), s = Math.random() * 360;
-  e.style.cssText = `left:${x - 17}px;top:${y - 17}px;--d:${d}s;--a0:${s}deg;--a1:${s + 140 + Math.random() * 100}deg;--r:${Math.min(innerWidth, innerHeight) * (.25 + Math.random() * .25)}px`;
-  e.onanimationend = () => { e.remove(); live--; }; $('#fx').append(e);
+  const A = el('div', 'react'), B = el('div', 'orb'), C = el('span', '', emoji);
+  const d = 1.9 + Math.random() * .9, s = Math.random() * 360, t = Math.random() * 180, e = .4 + Math.random() * .35;
+  A.style.cssText = `left:${x - 17}px;top:${y - 17}px;transform:rotate(${t}deg) scaleY(${e})`;
+  B.style.cssText = `--d:${d}s;--a0:${s}deg;--a1:${s + 150 + Math.random() * 120}deg;--r:${Math.max(innerWidth, innerHeight) * (.28 + Math.random() * .25)}px`;
+  C.style.cssText = `display:block;transform:scaleY(${1 / e}) rotate(${-t}deg)`;
+  B.onanimationend = () => { A.remove(); live--; }; B.append(C); A.append(B); $('#fx').append(A);
 }
+/* Background orbits turn only in response to interaction */
+let spin = 0;
+const spinOrbits = n => { spin += n; $('#orbits').style.setProperty('--spin', spin); };
+document.addEventListener('click', e => { if (e.target.closest('.row,.nav,.sw,#send,#emojis button,#openDrawer')) spinOrbits(16); });
+$('#text').addEventListener('keydown', e => { if (e.key === 'Enter') spinOrbits(10); });
 icons();
