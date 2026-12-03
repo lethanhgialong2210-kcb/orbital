@@ -3,7 +3,12 @@
 <title>ORBITAL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css"></head><body><svg id="orbits" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<radialGradient id="nd"><stop offset="0" stop-color="#38BDF8"/><stop offset=".35" stop-color="#8B5CF6" stop-opacity=".75"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
+<linearGradient id="arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
+<g class="o1" fill="none" stroke="#8B5CF6" stroke-opacity=".28"><circle cx="500" cy="500" r="150"/><circle cx="500" cy="500" r="290"/><circle cx="500" cy="500" r="440"/><circle cx="500" cy="500" r="620"/><circle cx="500" cy="500" r="820" stroke-opacity=".16"/></g>
+<g class="o2" fill="none" stroke="url(#arc)" stroke-width="2" stroke-opacity=".7" stroke-linecap="round"><circle cx="500" cy="500" r="290" stroke-dasharray="300 1520"/><circle cx="500" cy="500" r="440" stroke-dasharray="520 2250"/><circle cx="500" cy="500" r="620" stroke-dasharray="380 3500"/></g>
+<g class="o3"><circle cx="606" cy="394" r="16" fill="url(#nd)"/><circle cx="606" cy="394" r="3" fill="#38BDF8"/><circle cx="295" cy="705" r="20" fill="url(#nd)"/><circle cx="295" cy="705" r="3.5" fill="#E5E7EB"/><circle cx="811" cy="811" r="22" fill="url(#nd)"/><circle cx="811" cy="811" r="3.5" fill="#38BDF8"/><circle cx="62" cy="62" r="24" fill="url(#nd)"/><circle cx="62" cy="62" r="4" fill="#8B5CF6"/></g></svg>
 <section id="auth"><form id="authForm" class="glass">
  <div class="ring logo"></div><h1>ORBITAL</h1><p class="muted">A messaging space shaped by interaction.</p>
  <input id="aUser" placeholder="Username (a-z, 0-9, _)" autocomplete="username" hidden>
